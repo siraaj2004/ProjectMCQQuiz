@@ -317,13 +317,13 @@ function pick(project,n){
   return shuffle(chosen);
 }
 function startQuiz(list){
-  quiz=list?list.slice():shuffle(pick("Tata Play Copilot",10).concat(pick("Customer Support RAG",10)));
+  quiz=list?list.slice():pick("Tata Play Copilot",10).concat(pick("Customer Support RAG",10));
   if(!list){lastIds=new Set(quiz.map(q=>q.id));saveSeen();}
   idx=0;score=0;answers=[];renderQ();
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function renderStart(){
-  document.getElementById("app").innerHTML='<div class="card"><p><b>20 questions</b> — 10 Tata Play + 10 Customer Support.</p><p>Unlimited fresh questions every attempt. Questions answered so far: '+seen.size+'</p><button class="main" onclick="startQuiz()">Start quiz</button></div>';
+  document.getElementById("app").innerHTML='<div class="card"><p><b>20 questions</b> — first 10 Tata Play, next 10 Customer Support.</p><p>Unlimited fresh questions every attempt. Questions answered so far: '+seen.size+'</p><button class="main" onclick="startQuiz()">Start quiz</button></div>';
 }
 function renderQ(){
   const item=quiz[idx];
