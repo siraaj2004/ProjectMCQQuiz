@@ -35,13 +35,13 @@ function pick(project,n){
   return chosen;
 }
 function startQuiz(list){
-  quiz=list?list.slice():shuffle(pick("Tata Play Copilot",5).concat(pick("Customer Support RAG",5)));
+  quiz=list?list.slice():shuffle(pick("Tata Play Copilot",10).concat(pick("Customer Support RAG",10)));
   if(!list)lastIds=new Set(quiz.map(q=>q.id));
   idx=0;score=0;answers=[];renderQ();
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function renderStart(){
-  document.getElementById("app").innerHTML='<div class="card"><p><b>10 questions</b> — 5 Tata Play + 5 Customer Support.</p><p>Seen this session: '+seen.size+' / 80</p><button class="main" onclick="startQuiz()">Start quiz</button></div>';
+  document.getElementById("app").innerHTML='<div class="card"><p><b>20 questions</b> — 10 Tata Play + 10 Customer Support.</p><p>Seen this session: '+seen.size+' / 80</p><button class="main" onclick="startQuiz()">Start quiz</button></div>';
 }
 function renderQ(){
   const item=quiz[idx];
