@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI Engineer Interview MCQ Quiz</title>
+<style>
+  button{min-height:2.75rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#eef2f4;--card:#ffffff;--ink:#152238;--muted:#5b6b80;--line:#d8e0e7;
+    --accent:#0b7a66;--accent-ink:#ffffff;--accent-soft:#e2f2ee;
+    --amber:#b97a08;--amber-soft:#fdf0d3;
+    --good:#137a3f;--good-bg:#e3f5e8;--bad:#b42318;--bad-bg:#fdeceb;
+    --chip:#ffffff;--shadow:0 10px 30px rgba(21,34,56,.10);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0d1522;--card:#172335;--ink:#edf2f8;--muted:#a7b4c6;--line:#2a3a52;
+      --accent:#1fae93;--accent-ink:#06231c;--accent-soft:#123a33;
+      --amber:#f0b84a;--amber-soft:#3a2d10;
+      --good:#5fd68b;--good-bg:#123524;--bad:#ff9a92;--bad-bg:#3d1a17;
+      --chip:#172335;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,6vw,38px);
+     line-height:1.12;margin:6px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0 0 18px}
+  .sub b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip small{opacity:.75;font-weight:600}
+  .bar-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:14px;color:var(--muted);margin-bottom:8px}
+  .bar-row b{color:var(--ink);font-size:15px}
+  .track{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:22px 20px}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
+    font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;margin-bottom:12px}
+  .q{font-size:clamp(18px,4.6vw,22px);font-weight:700;line-height:1.4;margin:0 0 18px;white-space:pre-line}
+  .q code,.why code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:6px;word-break:break-word}
+  .opts{display:grid;gap:10px}
+  .opt{appearance:none;text-align:left;width:100%;display:flex;gap:12px;align-items:flex-start;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+    padding:14px 15px;font:inherit;font-size:16px;line-height:1.45;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default;opacity:1}
+  .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;font-weight:800;font-size:13.5px;margin-top:1px}
+  .opt.correct{border-color:var(--good);background:var(--good-bg)}
+  .opt.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .feedback{margin-top:16px;border-radius:14px;padding:15px 16px;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg)}
+  .feedback.bad{background:var(--bad-bg)}
+  .verdict{font-weight:850;font-size:16px;margin:0 0 6px}
+  .feedback.good .verdict{color:var(--good)} .feedback.bad .verdict{color:var(--bad)}
+  .why{margin:0;font-size:15px;line-height:1.6}
+  .kw{margin:12px 0 0;background:var(--amber-soft);border-radius:10px;padding:10px 12px;
+    font-size:14.5px;line-height:1.5}
+  .kw b{color:var(--amber)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{appearance:none;border-radius:13px;padding:13px 20px;font:inherit;font-size:15.5px;
+    font-weight:750;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);flex:1;min-width:160px}
+  .btn[hidden]{display:none}
+  .score-big{font-family:Georgia,serif;font-size:64px;line-height:1;margin:8px 0 4px}
+  .result-msg{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 6px}
+  .cat-scores{display:grid;gap:8px;margin:18px 0}
+  .cat-row{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);
+    border-radius:12px;padding:11px 14px;font-size:15px}
+  h2{font-size:19px;margin:24px 0 12px}
+  .wrong-item{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px}
+  .wrong-item .wq{font-weight:700;line-height:1.45;margin:0 0 8px;white-space:pre-line}
+  .wrong-item p{margin:4px 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+  .wrong-item p b{color:var(--ink)}
+  .wrong-item .ans b{color:var(--good)}
+  .perfect{background:var(--good-bg);border-radius:14px;padding:16px;font-size:15.5px;line-height:1.6}
+  .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:16px 2px 0}
+  .fresh{display:inline-block;background:var(--amber-soft);color:var(--ink);border-radius:999px;
+    padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 16px;line-height:1.5}
+  .btn.small{font-size:13.5px;padding:10px 14px;color:var(--muted)}
+  .btn.small.armed{color:var(--bad);border-color:var(--bad);font-weight:800}
+  @media (min-width:640px){main{padding:32px 24px 56px}.card{padding:28px 30px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Engineer Interview MCQ Quiz</h1>
+  <p class="sub"><b>30 questions per attempt</b> — 5 each from your 2 projects, Python, Machine Learning, LLM and Basic Deep Learning.
+  Tap one answer. You get the correct answer, a simple explanation, and the keyword to say in the interview.</p>
+  <p class="fresh">✨ Fresh questions every attempt — repeats blocked &nbsp;·&nbsp; <span id="seenText">0 questions seen so far</span></p>
+
+  <div class="chips" id="chips" role="group" aria-label="Choose category"></div>
+
+  <div class="bar-row">
+    <span id="progressText"><b>Question 1</b> of 30</span>
+    <span id="scoreText">Score <b>0</b></span>
+  </div>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+
+  <section class="card" id="quizCard" aria-live="polite">
+    <span class="tag" id="tag"></span>
+    <p class="q" id="question"></p>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback">
+      <p class="verdict" id="verdict"></p>
+      <p class="why" id="why"></p>
+      <p class="kw" id="kw"></p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="nextBtn" type="button" hidden>Next question →</button>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="newAttemptBtn" type="button">✨ New attempt — fresh questions</button>
+      <button class="btn small" id="resetSeenBtn" type="button">Reset seen history</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" hidden aria-live="polite">
+    <span class="tag">Result</span>
+    <div class="score-big" id="finalPct">0%</div>
+    <p class="result-msg" id="finalMsg"></p>
+    <div class="cat-scores" id="catScores"></div>
+    <div class="actions">
+      <button class="btn primary" id="resultNewBtn" type="button">✨ New attempt — fresh questions</button>
+      <button class="btn small" id="resultResetBtn" type="button">Reset seen history</button>
+    </div>
+    <div id="revision"></div>
+  </section>
+
+  <p class="hint">Tip: “All 30” is like a real interview round — 5 questions from each topic, in order. Tap a category chip for 10 fresh questions from only that topic. Questions you have seen never come again.</p>
+</main>
+
+<script>
+var CATS = ["Tata Play Project","Customer Support Project","Python","Machine Learning","LLM","Basic Deep Learning"];
+
+/* a = index of correct option (0=A,1=B,2=C,3=D) */
+var QUESTIONS = [
+/* ---------- TATA PLAY (10) ---------- */
+{cat:0,q:"How do you start the Tata Play project, and in what order do the parts run?",
+ opts:["Run run_project.py first, then generate_data.py; Parts D → A","Run generate_data.py, then run_project.py; Parts A → B → C → D, each part uses the previous part's output","Run only Part D; it creates all the data itself","Run all four parts at the same time in any order"],a:1,
+ why:"First <code>generate_data.py</code> creates the raw data. Then <code>run_project.py</code> runs Part A, B, C, D in order — every part takes the previous part's output as its input.",
+ kw:"pipeline order • each stage feeds the next"},
+{cat:0,q:"What does Part A (Data Foundation) produce?",
+ opts:["A trained churn model and test scores","Retention briefs for the top 15 subscribers","Clean CSV files, a SQLite database (tataplay.db), a validation report, and SQL query results","K-Means customer segments"],a:2,
+ why:"Part A audits and cleans the raw subscribers, recharges, plans and tickets data, then saves clean CSVs plus SQLite <code>tataplay.db</code> so SQL queries can run on it.",
+ kw:"data cleaning • validation • SQLite"},
+{cat:0,q:"Why did you remove closure_request_logged and next_cycle_recharge_inr before training the churn model?",
+ opts:["They are leakage columns — they reveal future information the model will not have at prediction time","They had too many missing values to use","Random Forest cannot read columns with long names","They made the dataset too big for memory"],a:0,
+ why:"These columns tell the answer from the future. Keeping them gives a fake high score in training but fails on real new data. Removing them is called preventing data leakage.",
+ kw:"data leakage • future information"},
+{cat:0,q:"Your split was train 1440 / validation 480 / test 480. Why keep a separate validation set and use the test set only once?",
+ opts:["Validation is only for making charts","Test data is used for training the final model","More sets always give a higher F1 score","Validation is for tuning and choosing the threshold; test is touched once at the end for an honest final score"],a:3,
+ why:"You make all decisions (model choice, threshold) on validation. If you keep checking the test set, you slowly overfit to it and the final score stops being honest.",
+ kw:"train / validation / test • test used once"},
+{cat:0,q:"Why is preprocessing (scaling, encoding) fit on the train data only?",
+ opts:["It is faster to fit on less data","Fitting on all data leaks test information into training; the same fitted transformer is then applied to validation and test","Scaling must never be applied to test data","sklearn does not allow fitting on the full data"],a:1,
+ why:"Fit means learning values like mean and categories. Learning them from test data is leakage. So: fit on train, only transform validation and test.",
+ kw:"fit on train only • transform the rest"},
+{cat:0,q:"Which models did you compare for churn, how did you tune them, and what was the final result?",
+ opts:["K-Means vs DBSCAN, tuned by hand, F1 0.95","Linear Regression vs Ridge, no tuning, R² 0.607","Logistic Regression vs Random Forest, tuned with GridSearchCV; Random Forest was selected with F1 0.607","Only one model — a neural network with F1 0.607"],a:2,
+ why:"Churn is binary classification (churn / not churn). You compared Logistic Regression and Random Forest, tuned hyperparameters with GridSearchCV, and Random Forest won with F1 0.607.",
+ kw:"binary classification • GridSearchCV • F1 0.607"},
+{cat:0,q:"How did you choose the churn decision threshold instead of just using 0.5?",
+ opts:["By business cost on the validation set — missing a churner costs more than a false alarm","Randomly, between 0 and 1","By checking which threshold gives the best test score","0.5 is always wrong, so 0.9 was used"],a:0,
+ why:"A false negative (missed churner) loses a paying subscriber, so the threshold was chosen on validation by cost, not fixed at 0.5 and never chosen on test.",
+ kw:"cost-based threshold • false negative cost"},
+{cat:0,q:"In Part C, what did K-Means do and on which features?",
+ opts:["Predicted churn using ticket text","Grouped subscribers into segments using tenure_months, hours_watched_per_week and monthly_recharge_inr","Classified support tickets into categories","Predicted next recharge amount directly"],a:1,
+ why:"K-Means is unsupervised — no labels. It groups similar subscribers by tenure, watching hours and monthly recharge, then each segment is profiled and named for the business.",
+ kw:"unsupervised • segmentation • segment profiling"},
+{cat:0,q:"How is “revenue at risk” calculated for a subscriber?",
+ opts:["Monthly recharge × 12","Churn probability + predicted next recharge","Number of support tickets × plan price","Churn probability × predicted next recharge (from Ridge / Lasso spend prediction)"],a:3,
+ why:"Risk needs both parts: how likely the subscriber is to leave, and how much money they would have paid. Multiply churn probability by predicted next recharge, then rank — the top 15 go to <code>retention_priority.csv</code>.",
+ kw:"revenue at risk = churn probability × predicted spend"},
+{cat:0,q:"What happens in Part D, the Support Copilot?",
+ opts:["Tickets are classified (zero-shot vs few-shot), details are extracted with Pydantic validation, policy questions are answered by RAG over ChromaDB with a grounded answer or fallback, and retention briefs are made for the top 15","Only a dashboard is drawn from the clean data","The churn model is retrained on ticket text","Subscribers are clustered again with more clusters"],a:0,
+ why:"Part D connects ML output to action: LLM ticket classification, structured extraction checked by Pydantic, grounded policy RAG from ChromaDB, and a retention brief for each of the top 15 risky subscribers.",
+ kw:"zero-shot vs few-shot • Pydantic • grounded RAG"},
+
+/* ---------- CUSTOMER SUPPORT (10) ---------- */
+{cat:1,q:"What is the correct ingest flow in your Customer Support Agent?",
+ opts:["Embed → load PDF → chunk → answer","Load PDF/TXT from data/knowledge_base → split into chunks → create embeddings → store in ChromaDB","Store in ChromaDB first, then load the documents","Chunk the customer's question and save it as the knowledge base"],a:1,
+ why:"Ingest is done first, before any chat: load documents, split into small chunks, convert each chunk to an embedding vector, and store the vectors in ChromaDB for search.",
+ kw:"ingest: load → chunk → embed → vector store"},
+{cat:1,q:"What does POST /chat/ask return to the user?",
+ opts:["Only the raw LLM text, nothing else","The full ChromaDB database","Answer, intent, need_human flag, and sources","A new API key for the next request"],a:2,
+ why:"The FastAPI route returns a structured response: the answer, the classified intent, whether a human is needed, and the source documents used — so the answer can be checked.",
+ kw:"FastAPI • structured response • sources"},
+{cat:1,q:"Why is PII redaction the first step when a customer message arrives?",
+ opts:["To remove personal data like phone numbers and emails before the text goes to models and logs","To make the message shorter so the LLM is faster","To translate the message into English","To check if the customer is a paying user"],a:0,
+ why:"Personal data should not reach the LLM, vector search or logs. Redacting first is a privacy and safety step before intent classification and retrieval.",
+ kw:"PII redaction • privacy first"},
+{cat:1,q:"What is the correct order of the middle steps in the chat workflow?",
+ opts:["Generate → retrieve → grade → rerank","Grade → generate → retrieve → rerank","Rerank → generate → retrieve → grade","Classify intent → retrieve chunks → rerank → grade documents → generate answer"],a:3,
+ why:"First understand the intent, retrieve candidate chunks from ChromaDB, rerank them so the best come first, grade whether they are actually relevant, and only then generate.",
+ kw:"retrieve → rerank → grade → generate"},
+{cat:1,q:"How is the workflow built in graph/builder.py?",
+ opts:["With LangGraph state machines only","With LangChain LCEL — RunnableLambda for each step and RunnableBranch for the handoff decision; it is LangChain only, not LangGraph","With plain if-else and no framework","With a single long prompt to the LLM"],a:1,
+ why:"Each step is a <code>RunnableLambda</code> chained with LCEL, and <code>RunnableBranch</code> routes to human handoff or answer. Say clearly: LangChain only, not LangGraph.",
+ kw:"LangChain LCEL • RunnableLambda • RunnableBranch"},
+{cat:1,q:"If grading finds no good document for the question, what does the system do?",
+ opts:["It asks the LLM to guess an answer anyway","It returns an empty string","It hands off to a human and creates a ticket","It searches the internet automatically"],a:2,
+ why:"No relevant document means no grounded answer is possible. Instead of hallucinating, the system does a safe human handoff with a ticket.",
+ kw:"no good document → human handoff"},
+{cat:1,q:"What happens if there is no OpenRouter API key?",
+ opts:["The app crashes and cannot start","An extractive fallback answers from the retrieved text, so the demo and tests still run","It uses a random customer's old answer","It silently calls a paid API anyway"],a:1,
+ why:"Without a key, the system falls back to extractive answering — building the answer from the retrieved chunks themselves. This keeps demos and tests working offline.",
+ kw:"extractive fallback • graceful degradation"},
+{cat:1,q:"Why is there a verification step after generating the answer?",
+ opts:["To check the answer is grounded in the retrieved documents and reduce hallucination; if it fails, hand off to a human","To make the answer longer and more impressive","To count how many tokens were used","To translate the answer for the customer"],a:0,
+ why:"Verification checks every claim against the source chunks. If the answer is not supported, it is not sent — the case goes to a human instead.",
+ kw:"verification • groundedness • anti-hallucination"},
+{cat:1,q:"What is ChromaDB's role in this project?",
+ opts:["It stores user passwords securely","It trains the embedding model","It is the web server for the chat API","It is the vector database — it stores chunk embeddings and finds the most similar chunks for a question"],a:3,
+ why:"ChromaDB stores embeddings and does similarity search: the question is embedded, and the closest chunk vectors are returned as context for the answer.",
+ kw:"vector database • similarity search"},
+{cat:1,q:"Why classify the customer's intent before retrieving documents?",
+ opts:["Intent classification replaces retrieval completely","It understands what the customer wants (e.g. refund, technical issue) so retrieval and routing can be focused and correct","It is only used for making reports at month end","The LLM cannot read a message without an intent label"],a:1,
+ why:"Intent tells the system what kind of problem this is. That helps retrieval focus on the right documents and decides how the case should be routed.",
+ kw:"intent classification • routing"},
+
+/* ---------- PYTHON (10) ---------- */
+{cat:2,q:"What is the main difference between a list and a tuple in Python?",
+ opts:["A list is mutable (can change); a tuple is immutable (cannot change after creation)","A tuple can hold only numbers","A list cannot contain strings","There is no difference, only the brackets"],a:0,
+ why:"Lists can be changed after creation (append, remove). Tuples cannot — use a tuple for fixed data like coordinates or a record that must not change.",
+ kw:"mutable vs immutable"},
+{cat:2,q:"What does d.get('age', 0) do if 'age' is not in the dict d?",
+ opts:["It raises a KeyError","It adds 'age': 0 into the dict","It returns 0 without raising an error","It returns the first value of the dict"],a:2,
+ why:"<code>dict.get(key, default)</code> returns the default when the key is missing, instead of crashing with KeyError like <code>d['age']</code> would.",
+ kw:"dict.get with default • avoid KeyError"},
+{cat:2,q:"Which line correctly creates a list of squares of even numbers from nums?",
+ opts:["[x*x for x in nums if x % 2 == 0]","[x*x if x % 2 == 0 for x in nums]","list(x*x, nums, even)","{x*x for x in nums if x % 2 == 0} gives a list"],a:0,
+ why:"List comprehension order is: expression, then <code>for</code>, then optional <code>if</code> filter. The curly-brace version makes a set, not a list.",
+ kw:"list comprehension • filter with if"},
+{cat:2,q:"In def f(*args, **kwargs), what are args and kwargs?",
+ opts:["args is a dict, kwargs is a tuple","Both are lists of strings","args collects extra positional arguments as a tuple; kwargs collects extra keyword arguments as a dict","They are only used for type hints"],a:2,
+ why:"<code>*args</code> packs extra positional values into a tuple. <code>**kwargs</code> packs extra named values into a dictionary. This makes functions flexible.",
+ kw:"*args tuple • **kwargs dict"},
+{cat:2,q:"Why use a generator with yield instead of returning a full list?",
+ opts:["Generators are always faster for small data","It produces values one by one lazily, so it uses very little memory for large data","yield makes the function run in parallel","A generator automatically sorts the values"],a:1,
+ why:"A generator does not build the whole list in memory. It gives one value at a time when asked — best for large files or long sequences.",
+ kw:"generator • lazy evaluation • memory efficient"},
+{cat:2,q:"In try / except / finally, when does the finally block run?",
+ opts:["Only when an exception happens","Only when no exception happens","Never, if there is a return in try","Always — whether an exception happened or not"],a:3,
+ why:"<code>finally</code> always runs, even after an exception or a return. Use it for cleanup, like closing a file or a database connection.",
+ kw:"finally always runs • cleanup"},
+{cat:2,q:"What is a decorator in Python?",
+ opts:["A function that takes another function and adds extra behaviour without changing its code","A comment that describes a function","A class that inherits from another class","A way to rename variables automatically"],a:0,
+ why:"A decorator wraps a function — for example to add logging, timing or login checks — using the <code>@decorator</code> syntax, without editing the original function.",
+ kw:"decorator • wrapper function"},
+{cat:2,q:"What is the difference between == and is?",
+ opts:["They are exactly the same","== compares values; is checks whether both variables point to the same object in memory","is compares values; == checks memory","== works only for numbers"],a:1,
+ why:"Use <code>==</code> for equal values, like two lists with same items. Use <code>is</code> mainly for identity checks like <code>x is None</code>.",
+ kw:"== value • is identity"},
+{cat:2,q:"Why is def add(item, box=[]) a bug?",
+ opts:["Lists cannot be default arguments","It works fine, there is no bug","The same list is shared across all calls, so items keep accumulating between calls","Python creates a new list but deletes it after each call"],a:2,
+ why:"Default values are created once, when the function is defined. A mutable default like <code>[]</code> is shared by every call. Fix: use <code>box=None</code> and create the list inside.",
+ kw:"mutable default argument pitfall • use None"},
+{cat:2,q:"In pandas, what does df[df['churn'] == 1] do?",
+ opts:["Deletes the churn column","Returns only the rows where churn equals 1, using a boolean mask","Sorts the dataframe by churn","Counts how many columns have churn"],a:1,
+ why:"<code>df['churn'] == 1</code> creates a True/False mask for every row. Passing it back into <code>df[...]</code> keeps only the True rows. This is boolean masking.",
+ kw:"boolean masking • row filtering"},
+
+/* ---------- MACHINE LEARNING (10) ---------- */
+{cat:3,q:"What is the difference between classification and regression?",
+ opts:["Classification predicts a category; regression predicts a continuous number","Classification is unsupervised; regression is supervised","Regression predicts a category; classification predicts a number","They are the same, only the library differs"],a:0,
+ why:"Churn (yes/no) is classification. Predicting next recharge amount in rupees is regression. Both are supervised learning — they learn from labelled data.",
+ kw:"classification = category • regression = number"},
+{cat:3,q:"What is overfitting?",
+ opts:["The model is too simple and misses the pattern","The model trains for too many hours","The model memorises training data, so train score is high but score on new data is poor","The dataset has too many rows"],a:2,
+ why:"An overfit model learns noise, not the real pattern. Signs: great train score, poor validation/test score. Fixes: more data, regularisation, simpler model, cross-validation.",
+ kw:"overfitting • high train, poor test"},
+{cat:3,q:"In churn prediction, why is a false negative usually more costly than a false positive?",
+ opts:["False positives delete customer data","A false negative means a churner is missed and the subscriber (and revenue) is lost; a false positive only costs a retention offer","False negatives are impossible in Random Forest","Both always cost exactly the same"],a:1,
+ why:"Missing a real churner loses the customer. Wrongly flagging a happy customer costs only an offer or a call. That is why threshold choice uses business cost.",
+ kw:"false negative cost • recall matters"},
+{cat:3,q:"What is the F1 score?",
+ opts:["The average of accuracy and speed","Precision plus recall","The harmonic mean of precision and recall — one number that balances both","The percentage of correct predictions"],a:2,
+ why:"F1 balances precision (of predicted churners, how many really churn) and recall (of real churners, how many we caught). It is better than accuracy on imbalanced data.",
+ kw:"F1 • harmonic mean of precision and recall"},
+{cat:3,q:"Why do we scale features for models like Logistic Regression and K-Means?",
+ opts:["Scaling makes the dataset smaller","So a feature with big numbers (recharge in rupees) does not dominate a feature with small numbers (tenure in months)","Tree models like Random Forest also fail without scaling","Scaling removes missing values"],a:1,
+ why:"Distance- and gradient-based models are sensitive to feature size. Scaling puts features on a similar range. Tree models like Random Forest do not need it.",
+ kw:"feature scaling • StandardScaler"},
+{cat:3,q:"What does cross-validation do?",
+ opts:["Trains the model on the test set","Splits data into folds, trains and validates on different folds in rotation, and averages the score for a reliable estimate","Checks if the code has syntax errors","Doubles the size of the dataset"],a:1,
+ why:"One single split can give a lucky or unlucky score. Cross-validation rotates which part is validation, so the average score is more trustworthy.",
+ kw:"cross-validation • reliable score estimate"},
+{cat:3,q:"Your churn data has 90% non-churners and 10% churners. Why is accuracy misleading, and what helps?",
+ opts:["Accuracy is fine; predicting all non-churn gives 90% and that is a good model","Use F1 / recall, class_weight, resampling or threshold tuning — a model predicting 'no churn' for everyone gets 90% accuracy but catches zero churners","Delete the minority class to balance the data","Only collect more non-churners"],a:1,
+ why:"This is imbalanced data. Accuracy rewards the majority class. Use F1, recall, class weights, resampling, and a cost-based threshold instead.",
+ kw:"imbalanced data • accuracy trap"},
+{cat:3,q:"What is data leakage in ML?",
+ opts:["Data getting deleted from the server","Using information during training that will not be available at prediction time, giving a fake high score","Sharing data with another team","Having duplicate rows in the dataset"],a:1,
+ why:"Leakage means the model secretly sees the future or the answer — like your removed columns, or fitting preprocessing on test data. Real-world performance then collapses.",
+ kw:"data leakage • future information"},
+{cat:3,q:"Precision vs recall — which pair is correct?",
+ opts:["Precision: of all real churners, how many we caught. Recall: of predicted churners, how many were right","Precision: of predicted churners, how many really churn. Recall: of all real churners, how many we caught","Both mean the same as accuracy","Precision is for regression, recall is for classification"],a:1,
+ why:"Precision = TP / (TP + FP) — quality of positive predictions. Recall = TP / (TP + FN) — how many real positives we found. F1 balances the two.",
+ kw:"precision TP/(TP+FP) • recall TP/(TP+FN)"},
+{cat:3,q:"Why is K-Means called unsupervised learning?",
+ opts:["It needs no computer supervision while running","It is trained without labels — it finds groups (clusters) from patterns in the data itself","It cannot be evaluated at all","It uses labels but hides them"],a:1,
+ why:"There is no correct answer column for segmentation. K-Means groups similar subscribers by distance to cluster centres, and you interpret the segments afterwards.",
+ kw:"unsupervised • no labels • clusters"},
+
+/* ---------- LLM (10) ---------- */
+{cat:4,q:"What is a token in an LLM?",
+ opts:["A password used to call the API","A small piece of text (word or part of a word) that the model reads and generates, one by one","One full document","A type of GPU used for training"],a:1,
+ why:"LLMs do not read whole sentences at once. Text is split into tokens, and the model predicts the next token again and again. Cost and limits are counted in tokens.",
+ kw:"token • next-token prediction"},
+{cat:4,q:"What is an embedding?",
+ opts:["A compressed image of the document","A list of numbers (vector) that captures the meaning of text, so similar meanings are close together","The final answer generated by the LLM","A rule that blocks bad words"],a:1,
+ why:"Embeddings turn text into vectors. Texts with similar meaning get vectors that are close, which is how ChromaDB finds relevant chunks for a question.",
+ kw:"embedding • meaning as a vector"},
+{cat:4,q:"What does temperature control in LLM generation?",
+ opts:["How hot the GPU gets","The length of the answer only","Randomness — low temperature is focused and predictable, high temperature is more creative and varied","The speed of the API response"],a:2,
+ why:"For support answers and classification, use low temperature (near 0) for stable, factual output. High temperature suits creative writing, not grounded answers.",
+ kw:"temperature • low = factual, high = creative"},
+{cat:4,q:"What is the context window of an LLM?",
+ opts:["The maximum amount of text (in tokens) the model can consider at one time, including prompt and answer","The browser window where the chat opens","The time limit for one API call","The number of users who can chat together"],a:0,
+ why:"Everything — system prompt, retrieved chunks, history and the answer — must fit in the context window. That is why RAG sends only the top relevant chunks, not whole documents.",
+ kw:"context window • token limit"},
+{cat:4,q:"What is RAG (Retrieval-Augmented Generation)?",
+ opts:["Training an LLM from scratch on company data","Retrieving relevant documents first, then giving them to the LLM as context to generate a grounded answer","A faster type of GPU","Generating answers without any documents"],a:1,
+ why:"RAG = retrieve, then generate. The LLM answers from your documents instead of only its training memory, which reduces hallucination and keeps answers up to date.",
+ kw:"RAG • retrieve then generate"},
+{cat:4,q:"What is hallucination in an LLM?",
+ opts:["When the model runs out of tokens","When the model confidently generates wrong or made-up information","When two users ask the same question","When the API returns an error"],a:1,
+ why:"The model predicts likely text, not verified truth, so it can invent facts confidently. RAG, grounding checks and human handoff are defences against it.",
+ kw:"hallucination • confident but wrong"},
+{cat:4,q:"What is few-shot prompting?",
+ opts:["Giving the model a few examples of input and correct output in the prompt before the real question","Asking the same question a few times","Using a very small model for speed","Limiting the answer to a few words"],a:0,
+ why:"Zero-shot = instruction only. Few-shot = instruction plus examples. In your Tata Play project you compared zero-shot vs few-shot ticket classification.",
+ kw:"few-shot • examples in the prompt"},
+{cat:4,q:"RAG vs fine-tuning — when do you choose RAG?",
+ opts:["RAG when knowledge changes often or must come from documents with sources; fine-tuning when you need to change the model's behaviour or style","Fine-tuning is always better for document questions","RAG changes the model's weights permanently","They are the same technique with different names"],a:0,
+ why:"RAG updates knowledge by updating documents — cheap, current, and citable. Fine-tuning changes weights to teach behaviour/style, but knowledge can go stale and sources are lost.",
+ kw:"RAG for knowledge • fine-tuning for behaviour"},
+{cat:4,q:"Why is cosine similarity used to compare embeddings?",
+ opts:["It measures the angle between two vectors — vectors pointing the same way have similar meaning, regardless of length","It counts the number of matching words","It is the only formula ChromaDB supports","It sorts documents by date"],a:0,
+ why:"Cosine similarity near 1 means very similar meaning, near 0 means unrelated. Vector search ranks chunks by this score to find the best context.",
+ kw:"cosine similarity • angle between vectors"},
+{cat:4,q:"What does groundedness (faithfulness) evaluation check in a RAG system?",
+ opts:["How fast the answer was generated","Whether every claim in the answer is supported by the retrieved documents","How polite the answer sounds","Whether the answer is long enough"],a:1,
+ why:"A grounded answer says only what the sources support. Your verification step checks this before sending; ungrounded answers go to human handoff.",
+ kw:"groundedness • faithfulness to sources"},
+
+/* ---------- BASIC DEEP LEARNING (10) ---------- */
+{cat:5,q:"What does a single neuron compute?",
+ opts:["It stores the whole dataset","Weighted sum of inputs + bias, then passes it through an activation function","It sorts the inputs in ascending order","It only multiplies two numbers"],a:1,
+ why:"Output = activation(w·x + b). Weights say how important each input is, bias shifts the result, and activation adds non-linearity.",
+ kw:"neuron • weighted sum + bias + activation"},
+{cat:5,q:"Why do we need an activation function like ReLU?",
+ opts:["To make training slower and safer","Without it, stacked layers collapse into one linear function and cannot learn complex patterns; ReLU adds non-linearity","ReLU removes the need for weights","It converts numbers into text"],a:1,
+ why:"ReLU(x) = max(0, x). This simple non-linearity lets deep networks learn curves and complex patterns, and it trains faster than sigmoid in hidden layers.",
+ kw:"ReLU • non-linearity"},
+{cat:5,q:"What is backpropagation?",
+ opts:["Sending data backwards through the internet","Using the chain rule to compute how much each weight contributed to the error, so weights can be updated to reduce loss","Deleting the last layer of the network","A way to increase the dataset size"],a:1,
+ why:"Forward pass makes a prediction and computes loss. Backpropagation sends the error gradient backwards layer by layer using the chain rule, then the optimizer updates weights.",
+ kw:"backpropagation • chain rule • gradients"},
+{cat:5,q:"Which loss is normally used for classification, and which for regression?",
+ opts:["MSE for classification, cross-entropy for regression","Cross-entropy for classification, MSE for regression","Both use accuracy as the loss","Classification uses no loss function"],a:1,
+ why:"Cross-entropy punishes confident wrong class probabilities. MSE (mean squared error) measures distance between predicted and actual numbers in regression.",
+ kw:"cross-entropy classification • MSE regression"},
+{cat:5,q:"What does the Adam optimizer do?",
+ opts:["It labels the training data","It updates weights using gradients, adapting the learning rate per weight with momentum — usually faster and more stable than plain SGD","It chooses the number of layers automatically","It compresses the model for deployment"],a:1,
+ why:"Adam combines momentum with per-parameter adaptive learning rates. It is the common default optimizer for training neural networks.",
+ kw:"Adam • adaptive learning rate"},
+{cat:5,q:"Epoch vs batch — which is correct?",
+ opts:["One epoch is one full pass over the training data; a batch is a small subset used for one weight update","Epoch and batch mean the same thing","A batch is the full dataset; an epoch is one row","Epochs are only used in testing"],a:0,
+ why:"Training runs for many epochs. Inside each epoch, data is split into batches; after each batch, gradients are computed and weights are updated.",
+ kw:"epoch = full pass • batch = subset"},
+{cat:5,q:"How does dropout reduce overfitting?",
+ opts:["It deletes difficult training examples","During training it randomly switches off some neurons, so the network cannot depend on any single neuron","It removes layers from the network permanently","It lowers the learning rate automatically"],a:1,
+ why:"Randomly dropping neurons during training forces the network to learn robust, spread-out features. At test time all neurons are used.",
+ kw:"dropout • regularisation"},
+{cat:5,q:"Why are CNNs good for images?",
+ opts:["They read images as text","Convolution filters learn local patterns like edges and shapes, and share weights across the image","They need no training data","They only work on black-and-white images"],a:1,
+ why:"CNN filters slide over the image detecting edges, textures and shapes in layers, with far fewer parameters than a fully connected network on raw pixels.",
+ kw:"CNN • convolution • local patterns"},
+{cat:5,q:"What is self-attention in a Transformer?",
+ opts:["The model paying attention to the user","Each token weighs how much every other token in the sequence matters for understanding it","A method to train without data","The model memorising the training set"],a:1,
+ why:"Self-attention lets every token look at all other tokens and decide what is relevant — this is the core idea behind LLMs like GPT.",
+ kw:"self-attention • Transformers • LLMs"},
+{cat:5,q:"What is the vanishing gradient problem?",
+ opts:["Gradients become so small in early layers that those layers barely learn","The loss becomes exactly zero","Weights grow until the model crashes with NaN","The dataset runs out of examples"],a:0,
+ why:"With sigmoid/tanh, gradients shrink layer by layer during backpropagation, so early layers stop learning. ReLU, residual connections and good initialisation help.",
+ kw:"vanishing gradient • ReLU helps"}
+];
+
+/* ================= Procedural question generators =================
+   Each generator computes the correct answer in code and varies the
+   numbers / scenario, so attempts keep getting genuinely new questions. */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function fmt(n){var r=Math.round(n*100)/100;return (r%1===0)?String(Math.round(r)):String(r);}
+function makeQ(cat,q,correct,distractors,why,kw){
+  var opts=[String(correct)],seen={};seen[String(correct)]=1;
+  distractors.forEach(function(d){d=String(d);if(!seen[d]&&opts.length<4){seen[d]=1;opts.push(d);}});
+  var pad=2;while(opts.length<4){opts.push(String(correct)+" (option "+(pad++)+")");}
+  return {cat:cat,q:q,opts:opts,a:0,why:why,kw:kw};
+}
+function makeNumQ(cat,q,v,ds,format,why,kw){
+  var vals=[v],out=[];
+  ds.forEach(function(d){var x=d,g=0;while(vals.some(function(y){return Math.abs(y-x)<0.005;})&&g++<50){x+=Math.max(1,Math.abs(v)*0.07);}vals.push(x);out.push(format(x));});
+  return makeQ(cat,q,format(v),out,why,kw);
+}
+function sample(a,n){return shuffle(a).slice(0,n);}
+
+var GEN=[
+/* ---- Tata Play generators ---- */
+[
+function(){var p=ri(15,95)/100,R=ri(149,1299),v=p*R;
+  return makeNumQ(0,"A subscriber has churn probability "+fmt(p)+" and predicted next recharge ₹"+R+". What is the revenue at risk for this subscriber?",
+  v,[(1-p)*R,R,p*R+R/2],function(x){return "₹"+fmt(Math.round(x));},
+  "Revenue at risk = churn probability × predicted next recharge = "+fmt(p)+" × ₹"+R+" = ₹"+fmt(Math.round(v))+". This is how Part C ranks the retention priority list.",
+  "revenue at risk = churn probability × predicted spend");},
+function(){var total=ri(12,96)*100;
+  return makeQ(0,"You split "+total+" subscribers in the same 60% / 20% / 20% ratio as your project (train / validation / test). What are the three sizes?",
+  fmt(total*0.6)+" / "+fmt(total*0.2)+" / "+fmt(total*0.2),
+  [fmt(total*0.8)+" / "+fmt(total*0.1)+" / "+fmt(total*0.1),fmt(total*0.2)+" / "+fmt(total*0.6)+" / "+fmt(total*0.2),fmt(total/3)+" / "+fmt(total/3)+" / "+fmt(total/3)],
+  "60% of "+total+" is "+fmt(total*0.6)+" for training, and 20% each ("+fmt(total*0.2)+") for validation and test — same idea as your 1440 / 480 / 480 split.",
+  "train / validation / test split");},
+function(){var fn=ri(5,80),fp=ri(10,120),cfn=pick([500,800,1000,1500,2000]),cfp=pick([50,100,150,200]),v=fn*cfn+fp*cfp;
+  return makeNumQ(0,"At one threshold your churn model has "+fn+" false negatives and "+fp+" false positives. A missed churner costs ₹"+cfn+" and a false alarm costs ₹"+cfp+". What is the total cost?",
+  v,[fn*cfp+fp*cfn,(fn+fp)*cfp,fn*cfn],function(x){return "₹"+fmt(Math.round(x));},
+  "Total cost = "+fn+" × ₹"+cfn+" + "+fp+" × ₹"+cfp+" = ₹"+fmt(v)+". You choose the threshold with the lowest such cost on the validation set.",
+  "cost-based threshold • false negative cost");},
+function(){var names=sample(["Asha","Ravi","Meena","Kiran","Divya","Arun","Priya","Vikram"],4),subs=[],prods={};
+  names.forEach(function(n){var p,R,pr,tries=0;do{p=ri(20,95)/100;R=ri(199,999);pr=Math.round(p*R);tries++;}while(prods[pr]&&tries<50);prods[pr]=1;subs.push({n:n,p:p,R:R,pr:pr});});
+  var best=subs.slice().sort(function(a,b){return b.pr-a.pr;})[0];
+  var list=subs.map(function(s){return s.n+" (churn "+fmt(s.p)+", recharge ₹"+s.R+")";}).join(", ");
+  return makeQ(0,"Which subscriber should be first in retention_priority.csv? "+list+".",
+  best.n,names.filter(function(n){return n!==best.n;}),
+  "Multiply churn probability × predicted recharge for each. "+best.n+" gives ₹"+best.pr+", the highest revenue at risk, so "+best.n+" is first priority.",
+  "retention priority • revenue at risk ranking");},
+function(){var steps=["Audit and clean the raw data (Part A)","Save clean CSVs and SQLite tataplay.db (Part A)","Remove leakage columns and split train/validation/test (Part B)","Tune Logistic Regression vs Random Forest with GridSearchCV (Part B)","Choose the cost-based threshold on validation (Part B)","Run K-Means segmentation (Part C)","Predict spend with Ridge / Lasso and compute revenue at risk (Part C)","Classify support tickets, zero-shot vs few-shot (Part D)","Answer policy questions with ChromaDB RAG (Part D)","Write retention briefs for the top 15 (Part D)"];
+  var i=ri(0,steps.length-2);
+  return makeQ(0,"In your Tata Play pipeline, what comes immediately after: “"+steps[i]+"”?",
+  steps[i+1],sample(steps.filter(function(s){return s!==steps[i]&&s!==steps[i+1];}),3),
+  "The pipeline runs Part A → B → C → D and each step uses the previous output, so “"+steps[i+1]+"” is next.",
+  "pipeline order • each stage feeds the next");},
+function(){var tp=ri(40,220),fp=ri(15,140),fn=ri(15,140),tn=ri(200,700);
+  var prec=tp/(tp+fp),rec=tp/(tp+fn),f1=2*prec*rec/(prec+rec),acc=(tp+tn)/(tp+fp+fn+tn);
+  var m=pick([["precision",prec],["recall",rec],["F1 score",f1]]);
+  return makeNumQ(0,"Your churn model gives TP="+tp+", FP="+fp+", FN="+fn+", TN="+tn+". What is the "+m[0]+" (approx)?",
+  m[1],[prec,rec,f1,acc].filter(function(x){return Math.abs(x-m[1])>0.01;}).slice(0,3),function(x){return fmt(x);},
+  "Precision = TP/(TP+FP) = "+fmt(prec)+", recall = TP/(TP+FN) = "+fmt(rec)+", F1 is their harmonic mean = "+fmt(f1)+". So the "+m[0]+" is about "+fmt(m[1])+".",
+  "precision • recall • F1");},
+function(){var type=pick(["loyal","risky","new"]),ten,hrs,rec,ans;
+  if(type==="loyal"){ten=ri(36,72);hrs=ri(25,45);rec=ri(599,999);ans="Loyal heavy user — protect and upsell carefully";}
+  else if(type==="risky"){ten=ri(2,10);hrs=ri(1,6);rec=ri(149,299);ans="Low-engagement, at-risk user — retention offer needed";}
+  else{ten=ri(1,3);hrs=ri(10,22);rec=ri(299,599);ans="New user still exploring — onboarding and habit building";}
+  var all=["Loyal heavy user — protect and upsell carefully","Low-engagement, at-risk user — retention offer needed","New user still exploring — onboarding and habit building","Inactive user who never recharged"];
+  return makeQ(0,"A K-Means segment profile shows average tenure "+ten+" months, "+hrs+" hours watched/week and ₹"+rec+" monthly recharge. Which segment name fits best?",
+  ans,all.filter(function(x){return x!==ans;}),
+  "Segment naming comes from profiling the cluster averages — tenure, watching hours and recharge together tell you who these subscribers are and what action fits.",
+  "K-Means • segment profiling and naming");},
+function(){var base=pick([600,1200,2400,3000,4800,6000,9600,12000,15000]),top=pick([10,15,20,25,30,40]),v=top/base*100;
+  return makeNumQ(0,"From "+base+" subscribers, your retention list takes the top "+top+" by revenue at risk. What percentage of subscribers is that (approx)?",
+  v,[top/base*10,top/10,100-top/base*100],function(x){return fmt(x)+"%";},
+  top+" / "+base+" × 100 = "+fmt(v)+"%. In your project the top 15 get personal retention briefs because the team can act on a short, high-value list.",
+  "top-15 retention list • prioritisation");},
+function(){var k=ri(0,8),ans=k===0?"Zero-shot classification":"Few-shot classification";
+  return makeQ(0,"Your ticket-classification prompt contains the instruction plus "+k+" example ticket(s) with correct labels, then the new ticket. Which technique is this?",
+  ans,["Zero-shot classification","Few-shot classification","Fine-tuning the model","Retrieval-augmented generation"].filter(function(x){return x!==ans;}),
+  k===0?"With no examples it is zero-shot — instruction only. Your project compared this against few-shot.":"With "+k+" labelled examples in the prompt it is few-shot. Your project compared this against zero-shot classification.",
+  "zero-shot vs few-shot prompting");},
+function(){var p=ri(5,95)/100,t=pick([0.3,0.4,0.5,0.6,0.7]),flag=p>=t;
+  var ans=flag?"Flag the subscriber as churn risk and consider a retention action":"Do not flag this subscriber as churn risk at this threshold";
+  var other=flag?"Do not flag this subscriber as churn risk at this threshold":"Flag the subscriber as churn risk and consider a retention action";
+  return makeQ(0,"A subscriber's churn probability is "+fmt(p)+" and your chosen threshold is "+fmt(t)+". What does the model decide?",
+  ans,[other,"Delete the subscriber from the database","Retrain the model immediately"],
+  "Probability "+fmt(p)+" is "+(flag?"at or above":"below")+" the threshold "+fmt(t)+", so the subscriber is "+(flag?"flagged":"not flagged")+". The threshold itself was chosen by cost on validation.",
+  "decision threshold • probability to action");},
+function(){var col=pick(["closure_request_logged","next_cycle_recharge_inr","the recharge amount paid next month","the date the subscriber cancels next cycle","watch hours recorded next month"]);
+  return makeQ(0,"Before training churn, which column must be removed to prevent data leakage?",
+  col,sample(["tenure_months","hours_watched_per_week","monthly_recharge_inr","plan_type","number of past support tickets"],3),
+  "“"+col+"” reveals future information that will not exist at prediction time. Keeping it inflates the training score and fails in real use.",
+  "data leakage • remove future columns");}
+],
+/* ---- Customer Support generators ---- */
+[
+function(){var L=ri(2000,60000),size=pick([400,500,800,1000]),v=Math.ceil(L/size);
+  return makeNumQ(1,"A policy document has "+L+" characters and you split it into chunks of "+size+" characters (no overlap). How many chunks are created?",
+  v,[Math.floor(L/size),v+ri(2,9),Math.ceil(L/size/2)],function(x){return fmt(Math.round(x))+" chunks";},
+  L+" / "+size+" = "+fmt(L/size)+", rounded up = "+v+" chunks. Each chunk is then embedded and stored in ChromaDB during ingest.",
+  "chunking • ingest flow");},
+function(){var letters=["A","B","C","D"],scores=[],used={};
+  letters.forEach(function(){var s,t=0;do{s=ri(30,98)/100;t++;}while(used[s]&&t<50);used[s]=1;scores.push(s);});
+  var best=scores.indexOf(Math.max.apply(null,scores));
+  return makeQ(1,"Retrieval returns 4 chunks with similarity scores: A="+fmt(scores[0])+", B="+fmt(scores[1])+", C="+fmt(scores[2])+", D="+fmt(scores[3])+". After reranking, which chunk comes first?",
+  "Chunk "+letters[best],letters.filter(function(l){return l!=="Chunk "+letters[best];}).map(function(l){return "Chunk "+l;}),
+  "Reranking puts the most relevant chunk first — chunk "+letters[best]+" has the highest similarity score, "+fmt(scores[best])+".",
+  "reranking • similarity score");},
+function(){var steps=["PII redaction","Classify intent","Retrieve chunks from ChromaDB","Rerank the chunks","Grade the documents","Generate the answer","Verify the answer against sources","Return answer with intent, need_human and sources"];
+  var i=ri(0,steps.length-2);
+  return makeQ(1,"In your Customer Support chat workflow, what step comes immediately after “"+steps[i]+"”?",
+  steps[i+1],sample(steps.filter(function(s){return s!==steps[i]&&s!==steps[i+1];}),3),
+  "The LCEL chain runs in a fixed order: PII redaction → intent → retrieve → rerank → grade → generate → verify → answer or human handoff.",
+  "workflow order • LangChain LCEL chain");},
+function(){var issue=pick(["a refund request","a password reset","a delayed delivery","a billing dispute","a plan upgrade","a damaged product"]);
+  var cond=pick(["nograde","verifyfail","nokey","pii"]),q,ans;
+  var actions=["Hand off to a human and create a ticket","Use the extractive fallback from retrieved text","Redact the personal data before any model or log sees it","Send the answer with its sources"];
+  if(cond==="nograde"){q="A customer asks about "+issue+", but grading finds no relevant document. What should the system do?";ans=actions[0];}
+  else if(cond==="verifyfail"){q="For "+issue+", the generated answer fails verification against the sources. What should the system do?";ans=actions[0];}
+  else if(cond==="nokey"){q="For "+issue+", good documents were retrieved but there is no OpenRouter API key. What should the system do?";ans=actions[1];}
+  else{q="A message about "+issue+" contains the customer's phone number and email. What is the first thing the system should do?";ans=actions[2];}
+  return makeQ(1,q,ans,actions.filter(function(a){return a!==ans;}),
+  "Safe behaviour wins: no good document or failed verification means human handoff, no API key means extractive fallback, and PII is redacted first.",
+  "human handoff • fallback • PII redaction");},
+function(){var amt=ri(199,4999),oid=ri(10000,99999);
+  var cases=[
+   ["“I was charged ₹"+amt+" twice for order "+oid+". I want my money back.”","Refund / billing issue"],
+   ["“I forgot my password and cannot log in to my account.”","Account access issue"],
+   ["“My order "+oid+" was supposed to arrive 3 days ago. Where is it?”","Delivery status issue"],
+   ["“How do I upgrade my plan to the ₹"+amt+" pack?”","Plan upgrade enquiry"]];
+  var c=pick(cases),all=cases.map(function(x){return x[1];});
+  return makeQ(1,"A customer writes: "+c[0]+" Which intent should the classifier return?",
+  c[1],all.filter(function(x){return x!==c[1];}),
+  "Intent classification understands what the customer wants first, so retrieval and routing focus on the right documents and team.",
+  "intent classification • routing");},
+function(){var n=ri(200,20000),dim=pick([384,512,768,1024,1536]),v=n*dim;
+  return makeNumQ(1,"Your knowledge base has "+n+" chunks and each embedding has "+dim+" numbers. How many numbers are stored in ChromaDB in total?",
+  v,[n+dim,n*dim/2,dim*dim],function(x){return fmt(Math.round(x));},
+  n+" chunks × "+dim+" numbers per embedding = "+fmt(v)+" numbers. ChromaDB searches these vectors by similarity for every question.",
+  "embeddings • vector database");},
+function(){var s=ri(5,95)/100,t=pick([0.4,0.5,0.6,0.7]),ok=s>=t;
+  var ans=ok?"Documents are good enough — generate the answer":"Documents are not good enough — human handoff with a ticket";
+  var other=ok?"Documents are not good enough — human handoff with a ticket":"Documents are good enough — generate the answer";
+  return makeQ(1,"Document grading gives the best chunk a relevance score of "+fmt(s)+". Your minimum score to answer is "+fmt(t)+". What happens next?",
+  ans,[other,"Delete the knowledge base and re-ingest","Ask the LLM to guess without documents"],
+  "Score "+fmt(s)+" is "+(ok?"at or above":"below")+" the minimum "+fmt(t)+", so the system "+(ok?"generates a grounded answer":"hands off to a human instead of guessing")+".",
+  "document grading • safe handoff");},
+function(){var k=ri(2,8),tok=pick([100,150,200,250,300]),v=k*tok;
+  return makeNumQ(1,"Retrieval sends the top "+k+" chunks to the LLM and each chunk is about "+tok+" tokens. How many tokens of context is that?",
+  v,[k+tok,v/2,v+tok*2],function(x){return fmt(Math.round(x))+" tokens";},
+  k+" chunks × "+tok+" tokens = "+v+" tokens of context. Sending only top chunks keeps the prompt inside the context window.",
+  "top-k retrieval • context size");},
+function(){var claims=ri(3,8),supported=ri(0,claims),ok=supported===claims;
+  var ans=ok?"Verification passes — send the answer with sources":"Verification fails — do not send; hand off to a human";
+  var other=ok?"Verification fails — do not send; hand off to a human":"Verification passes — send the answer with sources";
+  return makeQ(1,"A generated answer makes "+claims+" claims and "+supported+" of them are supported by the retrieved documents. What should verification decide?",
+  ans,[other,"Send only the unsupported claims","Regenerate until the answer is longer"],
+  ok?"Every claim is supported by sources, so the answer is grounded and safe to send.":"Some claims are not supported by sources, so the answer may be hallucinated — it must not be sent; a human takes over.",
+  "verification • groundedness");},
+function(){var step=pick([["Load PDF/TXT documents",1],["Split documents into chunks",2],["Create embeddings",3],["Store embeddings in ChromaDB",4]]);
+  return makeQ(1,"In the ingest flow (load → chunk → embed → store), at which position does “"+step[0]+"” happen?",
+  "Step "+step[1],["Step 1","Step 2","Step 3","Step 4"].filter(function(x){return x!=="Step "+step[1];}),
+  "Ingest order is fixed: load documents from data/knowledge_base, split into chunks, embed each chunk, then store in ChromaDB.",
+  "ingest: load → chunk → embed → store");},
+function(){var tail=ri(1000,9999);
+  return makeQ(1,"A customer message says: “Call me on 98765 "+tail+" about my refund.” What must PII redaction remove before the text reaches the model?",
+  "The phone number 98765 "+tail,["The word “refund”","The whole message, always","Nothing — phone numbers are public"],
+  "Phone numbers and emails are personal data (PII). They are redacted first, before intent classification, retrieval, the LLM and logs.",
+  "PII redaction • privacy first");}
+],
+/* ---- Python generators ---- */
+[
+function(){var a=[],i;for(i=0;i<6;i++)a.push(ri(2,60));var s=ri(0,3),e=ri(s+2,6),out=a.slice(s,e);
+  return makeQ(2,"What is the output?\nnums = ["+a.join(", ")+"]\nprint(nums["+s+":"+e+"])",
+  "["+out.join(", ")+"]",
+  ["["+a.slice(s,e+1).join(", ")+"]","["+a.slice(0,e).join(", ")+"]",String(out[0])],
+  "Slicing nums["+s+":"+e+"] takes items from index "+s+" up to but not including index "+e+", giving ["+out.join(", ")+"].",
+  "list slicing • end index excluded");},
+function(){var name=pick(["Asha","Ravi","Meena","Kiran"]),age=ri(19,45),present=Math.random()<0.5;
+  var d=present?"{'name': '"+name+"', 'age': "+age+"}":"{'name': '"+name+"'}";
+  var ans=present?String(age):"0";
+  return makeQ(2,"What is the output?\nd = "+d+"\nprint(d.get('age', 0))",
+  ans,[present?"0":String(age),"KeyError","None"],
+  present?"The key 'age' exists, so get returns its value, "+age+".":"The key 'age' is missing, so get returns the default 0 instead of raising KeyError.",
+  "dict.get with default • avoid KeyError");},
+function(){var n=ri(6,20),even=Math.random()<0.5,sum=0,i;
+  for(i=1;i<=n;i++){if((i%2===0)===even)sum+=i*i;}
+  return makeNumQ(2,"What is the output?\nprint(sum(x*x for x in range(1, "+(n+1)+") if x % 2 == "+(even?0:1)+"))",
+  sum,[sum+n,sum+ri(5,40),sum-ri(5,40)],function(x){return fmt(Math.round(x));},
+  "The generator keeps "+(even?"even":"odd")+" numbers from 1 to "+n+", squares each, and sum adds them: "+sum+".",
+  "comprehension • generator expression");},
+function(){var w=pick(["interview","python","machine","learning","customer","support","retention","embedding","database","function"]);
+  var s=ri(0,3),e=ri(s+3,w.length),out=w.slice(s,e);
+  return makeQ(2,"What is the output?\nword = '"+w+"'\nprint(word["+s+":"+e+"])",
+  out,[w.slice(s,e+1),w.slice(0,e),w.slice(s)],
+  "String slicing works like list slicing: characters from index "+s+" to before index "+e+" give '"+out+"'.",
+  "string slicing");},
+function(){var a=ri(2,30),b=ri(2,30),c=ri(2,30),d=ri(2,30);
+  return makeNumQ(2,"What is the output?\ndef total(*args):\n    return sum(args)\nprint(total("+a+", "+b+", "+c+", "+d+"))",
+  a+b+c+d,[a*b+c+d,a+b+c,a+b+c+d+10],function(x){return fmt(Math.round(x));},
+  "*args collects all positional values into a tuple ("+a+", "+b+", "+c+", "+d+"), and sum gives "+(a+b+c+d)+".",
+  "*args • tuple of arguments");},
+function(){var start=ri(0,10),step=pick([2,3,4,5]),count=ri(4,9),stop=start+step*count,sum=0,x;
+  for(x=start;x<stop;x+=step)sum+=x;
+  return makeNumQ(2,"What is the output?\nprint(sum(range("+start+", "+stop+", "+step+")))",
+  sum,[sum+stop,sum-start,sum+step*count],function(v){return fmt(Math.round(v));},
+  "range("+start+", "+stop+", "+step+") gives numbers starting at "+start+", stepping by "+step+", stopping before "+stop+". Their sum is "+sum+".",
+  "range with step • stop excluded");},
+function(){var a=ri(1,9),b=ri(10,19),c=ri(20,39);
+  return makeQ(2,"What is the output?\na = ["+a+", "+b+"]\nb = a\nb.append("+c+")\nprint(a)",
+  "["+a+", "+b+", "+c+"]",["["+a+", "+b+"]","["+c+"]","["+b+", "+c+"]"],
+  "b = a does not copy the list — both names point to the same list. Appending through b also changes what a shows. Use a.copy() for a separate list.",
+  "mutable aliasing • copy vs reference");},
+function(){var vals=[],i;for(i=0;i<7;i++)vals.push(ri(1,4));var uniq={};vals.forEach(function(v){uniq[v]=1;});
+  var n=Object.keys(uniq).length;
+  return makeNumQ(2,"What is the output?\nprint(len(set(["+vals.join(", ")+"])))",
+  n,[7,n+2,Math.max(1,n-1)],function(x){return fmt(Math.round(x));},
+  "A set keeps only unique values. ["+vals.join(", ")+"] has "+n+" unique value(s), so len is "+n+".",
+  "set • unique values");},
+function(){var kind=pick(["div","int"]),a=ri(10,99);
+  var code=kind==="div"?"try:\n    print("+a+" / 0)\nexcept ZeroDivisionError:\n    print('cannot divide')\nfinally:\n    print('done')"
+                         :"try:\n    print(int('abc"+a+"'))\nexcept ValueError:\n    print('not a number')\nfinally:\n    print('done')";
+  var ans=kind==="div"?"cannot divide, then done":"not a number, then done";
+  return makeQ(2,"What is the output?\n"+code,ans,
+  ["Only 'done'","The program crashes with an error","done, then the except message"],
+  "The error is caught by except, so its message prints. finally always runs, so 'done' prints last.",
+  "try / except / finally");},
+function(){var vals=[],i;for(i=0;i<6;i++)vals.push(ri(5,95));var t=pick([30,40,50,60,70]);
+  var n=vals.filter(function(v){return v>t;}).length;
+  return makeNumQ(2,"In pandas, df['score'] contains ["+vals.join(", ")+"]. How many rows does df[df['score'] > "+t+"] return?",
+  n,[6-n,n+2,6],function(x){return fmt(Math.round(x))+" rows";},
+  "Boolean masking keeps rows where the condition is True. Values above "+t+" are "+n+" of the 6, so "+n+" rows are returned.",
+  "pandas boolean masking");},
+function(){var a=[],i;for(i=0;i<5;i++)a.push(ri(3,80));var idx=pick([-1,-2,-3]);
+  return makeNumQ(2,"What is the output?\nnums = ["+a.join(", ")+"]\nprint(nums["+idx+"])",
+  a[a.length+idx],[a[0],a[a.length-1],a[1]],function(x){return fmt(Math.round(x));},
+  "Negative indexes count from the end: nums[-1] is the last item, nums[-2] second-last. So nums["+idx+"] is "+a[a.length+idx]+".",
+  "negative indexing");},
+function(){var x=ri(1,20),y=ri(21,50);
+  return makeQ(2,"What is printed by the second call?\ndef add(item, box=[]):\n    box.append(item)\n    return box\nadd("+x+")\nprint(add("+y+"))",
+  "["+x+", "+y+"]",["["+y+"]","["+x+"]","[]"],
+  "The default list [] is created once and shared across calls, so the first item stays. Fix: use box=None and create a new list inside.",
+  "mutable default argument pitfall");}
+],
+/* ---- Machine Learning generators ---- */
+[
+function(){var tp=ri(30,240),fp=ri(10,160),v=tp/(tp+fp);
+  return makeNumQ(3,"A model has TP="+tp+" and FP="+fp+". What is its precision (approx)?",
+  v,[fp/(tp+fp),tp/(tp+fp+50),1-v],function(x){return fmt(x);},
+  "Precision = TP / (TP + FP) = "+tp+" / "+(tp+fp)+" = "+fmt(v)+". It answers: of predicted positives, how many were right?",
+  "precision = TP/(TP+FP)");},
+function(){var tp=ri(30,240),fn=ri(10,160),v=tp/(tp+fn);
+  return makeNumQ(3,"A model has TP="+tp+" and FN="+fn+". What is its recall (approx)?",
+  v,[fn/(tp+fn),tp/(tp+fn+50),1-v],function(x){return fmt(x);},
+  "Recall = TP / (TP + FN) = "+tp+" / "+(tp+fn)+" = "+fmt(v)+". It answers: of all real positives, how many did we catch?",
+  "recall = TP/(TP+FN)");},
+function(){var p=ri(40,95)/100,r=ri(40,95)/100,v=2*p*r/(p+r);
+  return makeNumQ(3,"Precision is "+fmt(p)+" and recall is "+fmt(r)+". What is the F1 score (approx)?",
+  v,[(p+r)/2,p*r,Math.max(p,r)],function(x){return fmt(x);},
+  "F1 = 2 × precision × recall / (precision + recall) = "+fmt(v)+". It is the harmonic mean, so a very low value of either pulls F1 down.",
+  "F1 • harmonic mean");},
+function(){var tp=ri(50,300),tn=ri(200,800),fp=ri(10,150),fn=ri(10,150),v=(tp+tn)/(tp+tn+fp+fn);
+  return makeNumQ(3,"TP="+tp+", TN="+tn+", FP="+fp+", FN="+fn+". What is the accuracy (approx)?",
+  v,[tp/(tp+fp),tp/(tp+fn),(fp+fn)/(tp+tn+fp+fn)],function(x){return fmt(x);},
+  "Accuracy = (TP + TN) / total = "+(tp+tn)+" / "+(tp+tn+fp+fn)+" = "+fmt(v)+". Remember: on imbalanced data accuracy alone can mislead.",
+  "accuracy • confusion matrix");},
+function(){var fnA=ri(5,40),fpA=ri(40,120),fnB=fnA+ri(10,50),fpB=Math.max(5,fpA-ri(20,60));
+  var cfn=pick([800,1000,1500]),cfp=pick([50,100]);
+  var costA=fnA*cfn+fpA*cfp,costB=fnB*cfn+fpB*cfp,ans=costA<costB?"Threshold A":"Threshold B";
+  return makeQ(3,"Missed churner cost ₹"+cfn+", false alarm cost ₹"+cfp+". Threshold A: FN="+fnA+", FP="+fpA+". Threshold B: FN="+fnB+", FP="+fpB+". Which threshold is cheaper overall?",
+  ans,[ans==="Threshold A"?"Threshold B":"Threshold A","Both cost exactly the same","Cost cannot be compared"],
+  "Cost A = "+fnA+"×"+cfn+" + "+fpA+"×"+cfp+" = ₹"+costA+". Cost B = ₹"+costB+". Choose the lower-cost threshold — on validation data, not test.",
+  "cost-based threshold selection");},
+function(){var mean=pick([40,50,60,100,200]),std=pick([5,10,20,25]),z=pick([-2,-1.5,-1,0.5,1,1.5,2,2.5]),x=mean+z*std;
+  return makeNumQ(3,"A feature has mean "+mean+" and standard deviation "+std+". After StandardScaler, what is the scaled value of "+fmt(x)+"?",
+  z,[x/mean,(x-mean)/mean,z+1],function(v){return fmt(v);},
+  "Scaled value = (x − mean) / std = ("+fmt(x)+" − "+mean+") / "+std+" = "+fmt(z)+". Scaling is fit on train data only.",
+  "StandardScaler • z-score");},
+function(){var total=pick([1000,2000,2400,5000,10000]),pos=ri(3,25),n=Math.round(total*pos/100);
+  return makeNumQ(3,"A dataset has "+total+" rows and "+n+" of them are churners. What percentage is the churn class (approx)?",
+  n/total*100,[100-n/total*100,pos+20,pos/2],function(x){return fmt(x)+"%";},
+  n+" / "+total+" × 100 = "+fmt(n/total*100)+"%. A small positive class means imbalanced data — use F1/recall, not accuracy alone.",
+  "imbalanced data • class percentage");},
+function(){var c1=ri(5,40),c2=c1+ri(30,80),x=ri(c1+2,c2-2);
+  var d1=Math.abs(x-c1),d2=Math.abs(x-c2),ans=d1<d2?"Cluster 1 (centre "+c1+")":"Cluster 2 (centre "+c2+")";
+  var other=d1<d2?"Cluster 2 (centre "+c2+")":"Cluster 1 (centre "+c1+")";
+  return makeQ(3,"K-Means centres are at "+c1+" and "+c2+" (one feature). A subscriber has value "+x+". Which cluster is the subscriber assigned to?",
+  ans,[other,"Both clusters equally","No cluster — K-Means needs labels"],
+  "Distance to centre "+c1+" is "+d1+" and to centre "+c2+" is "+d2+". K-Means assigns each point to the nearest centre.",
+  "K-Means • nearest centroid");},
+function(){var total=ri(10,80)*100,tr=pick([70,80,60]);
+  return makeQ(3,"You split "+total+" rows with "+tr+"% train and the rest as test. How many train / test rows?",
+  fmt(total*tr/100)+" / "+fmt(total*(100-tr)/100),
+  [fmt(total*(100-tr)/100)+" / "+fmt(total*tr/100),fmt(total/2)+" / "+fmt(total/2),fmt(total*tr/100)+" / "+fmt(total*tr/100)],
+  tr+"% of "+total+" is "+fmt(total*tr/100)+" train rows, leaving "+fmt(total*(100-tr)/100)+" test rows. Test data is used only for final evaluation.",
+  "train-test split");},
+function(){var train=ri(92,99),test=train-ri(18,40);
+  return makeQ(3,"A model scores "+train+"% on training data but only "+test+"% on test data. What is this problem called?",
+  "Overfitting",["Underfitting","Data leakage in the test set only","Perfect generalisation"],
+  "High train score with much lower test score means the model memorised training data instead of learning the pattern — overfitting. Fixes: regularisation, more data, simpler model, cross-validation.",
+  "overfitting • train vs test gap");},
+function(){var positives=ri(100,500),tp=ri(40,positives-20),fn=positives-tp;
+  return makeNumQ(3,"There are "+positives+" real churners and the model correctly catches TP="+tp+" of them. How many churners are missed (FN)?",
+  fn,[positives,tp-40,fn+50],function(x){return fmt(Math.round(x));},
+  "FN = real positives − TP = "+positives+" − "+tp+" = "+fn+" missed churners. These false negatives are usually the costly ones.",
+  "false negatives • confusion matrix");},
+function(){var mn=pick([0,100,200]),mx=mn+pick([400,500,800,1000]),f=pick([0.25,0.4,0.5,0.6,0.75]),x=mn+f*(mx-mn);
+  return makeNumQ(3,"MinMaxScaler: a feature ranges from "+mn+" to "+mx+". What is the scaled value of "+fmt(x)+"?",
+  f,[x/mx,1-f,f+0.2],function(v){return fmt(v);},
+  "Scaled = (x − min) / (max − min) = ("+fmt(x)+" − "+mn+") / "+(mx-mn)+" = "+fmt(f)+", inside the 0 to 1 range.",
+  "MinMaxScaler • 0 to 1 scaling");}
+],
+/* ---- LLM generators ---- */
+[
+function(){var chars=ri(400,20000),v=Math.round(chars/4);
+  return makeNumQ(4,"A document has about "+chars+" characters. Using the rough rule of 4 characters per token, about how many tokens is it?",
+  v,[chars/2,chars,chars/10],function(x){return fmt(Math.round(x))+" tokens";},
+  chars+" / 4 ≈ "+v+" tokens. Token count decides cost and whether text fits in the context window.",
+  "token estimation");},
+function(){var win=pick([4096,8192,16384,32768]),sysTok=ri(200,1500),chunks=ri(2,6),each=pick([150,200,300]),answer=ri(100,600);
+  var used=sysTok+chunks*each+answer,v=win-used;
+  return makeNumQ(4,"Context window is "+win+" tokens. System prompt "+sysTok+", retrieved context "+chunks+" chunks × "+each+" tokens, expected answer "+answer+" tokens. How many tokens remain free?",
+  v,[win-sysTok,used,v+chunks*each],function(x){return fmt(Math.round(x))+" tokens";},
+  "Used = "+sysTok+" + "+(chunks*each)+" + "+answer+" = "+used+". Remaining = "+win+" − "+used+" = "+v+" tokens.",
+  "context window budgeting");},
+function(){var doc=ri(2000,40000),size=pick([250,400,500,800]),v=Math.ceil(doc/size);
+  return makeNumQ(4,"A knowledge base has "+doc+" tokens and you chunk it into "+size+"-token chunks (no overlap). How many chunks?",
+  v,[Math.floor(doc/size),v+ri(3,10),Math.ceil(doc/size/2)],function(x){return fmt(Math.round(x))+" chunks";},
+  doc+" / "+size+" = "+fmt(doc/size)+", rounded up = "+v+" chunks. Each chunk gets an embedding in the vector store.",
+  "chunking for RAG");},
+function(){var cases=[[[1,0],[1,0],1],[[1,0],[0,1],0],[[1,1],[1,0],0.71],[[3,4],[4,3],0.96],[[2,0],[1,0],1],[[1,0],[-1,0],-1]];
+  var c=pick(cases);
+  return makeNumQ(4,"What is the cosine similarity between embedding vectors ["+c[0].join(", ")+"] and ["+c[1].join(", ")+"] (approx)?",
+  c[2],[0,0.5,1,-1].filter(function(x){return Math.abs(x-c[2])>0.05;}).slice(0,3),function(x){return fmt(x);},
+  "Cosine similarity measures the angle between vectors: 1 means same direction (very similar meaning), 0 means unrelated, −1 means opposite. Here it is about "+fmt(c[2])+".",
+  "cosine similarity");},
+function(){var task=pick(["classifying support tickets into fixed categories","answering policy questions from retrieved documents","extracting structured fields as JSON","a grounded customer-support answer"]);
+  return makeQ(4,"For "+task+", which temperature setting is best?",
+  "Low, near 0 — stable and predictable",["High, near 1.5 — maximum creativity","Temperature does not affect output","Exactly 100"],
+  "Factual, repeatable tasks need low temperature. High temperature adds randomness, which is good for creative writing but risky for grounded answers.",
+  "temperature • low for factual tasks");},
+function(){var k=ri(2,10),each=pick([100,200,250,400]),v=k*each;
+  return makeNumQ(4,"RAG retrieves top-"+k+" chunks of about "+each+" tokens each. How many context tokens go into the prompt?",
+  v,[k+each,v/2,v+each*3],function(x){return fmt(Math.round(x))+" tokens";},
+  k+" × "+each+" = "+v+" tokens. Top-k must balance enough context against the context-window limit.",
+  "top-k retrieval • prompt size");},
+function(){var n=ri(500,50000),dim=pick([384,768,1024,1536]),v=n*dim;
+  return makeNumQ(4,"You embed "+n+" chunks with a "+dim+"-dimension embedding model. How many numbers are stored in the vector database?",
+  v,[n+dim,n*dim/2,dim*100],function(x){return fmt(Math.round(x));},
+  n+" × "+dim+" = "+fmt(v)+" numbers. Bigger dimensions can capture more meaning but cost more storage and search time.",
+  "embedding dimension • vector storage");},
+function(){var k=ri(1,6);
+  return makeQ(4,"A prompt shows "+k+" solved example(s) of the task, then asks the model to do a new one the same way. This is called:",
+  "Few-shot prompting",["Zero-shot prompting","Fine-tuning","RAG retrieval"],
+  "Examples inside the prompt make it few-shot. Zero-shot has instructions only; fine-tuning changes model weights; RAG retrieves documents.",
+  "few-shot prompting");},
+function(){var inp=ri(500,8000),out=ri(100,2000),price=pick([1,2,5,10]),v=(inp+out)/1000*price;
+  return makeNumQ(4,"An LLM costs ₹"+price+" per 1,000 tokens (input + output). One request uses "+inp+" input and "+out+" output tokens. What is the cost (approx)?",
+  v,[inp/1000*price,out/1000*price,(inp+out)/100*price],function(x){return "₹"+fmt(x);},
+  "Total tokens = "+inp+" + "+out+" = "+(inp+out)+". Cost = "+(inp+out)+"/1000 × ₹"+price+" = ₹"+fmt(v)+".",
+  "token cost calculation");},
+function(){var topic=pick(["refund timelines","warranty terms","plan pricing","delivery charges","cancellation rules"]);
+  return makeQ(4,"An LLM answers a question about "+topic+" with a confident number that is not in any retrieved document. What is this, and what is the best defence?",
+  "Hallucination — ground the answer in retrieved documents and verify it before sending",
+  ["Overfitting — train the model longer","Data leakage — remove future columns","Vanishing gradient — use ReLU"],
+  "Confident but unsupported output is hallucination. RAG plus a groundedness/verification check (and human handoff on failure) is the defence.",
+  "hallucination • grounded RAG");},
+function(){var win=pick([4096,8192]),used=ri(1000,9000),fits=used<=win;
+  var ans=fits?"Yes — it fits inside the context window":"No — it exceeds the context window; reduce chunks or prompt size";
+  var other=fits?"No — it exceeds the context window; reduce chunks or prompt size":"Yes — it fits inside the context window";
+  return makeQ(4,"Your full prompt — instructions + retrieved chunks + question) is "+used+" tokens and the model's context window is "+win+" tokens. Does it fit?",
+  ans,[other,"Context windows only limit the answer, not the prompt","It fits if temperature is low"],
+  used+" tokens is "+(fits?"within":"more than")+" the "+win+"-token window. Everything — prompt, context and answer — must fit together.",
+  "context window limit");}
+],
+/* ---- Basic Deep Learning generators ---- */
+[
+function(){var w1=pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]),w2=pick([-2,-1,-0.5,0.5,1,2]),x1=ri(-3,5),x2=ri(-3,5),b=pick([-1,-0.5,0,0.5,1,2]);
+  var v=w1*x1+w2*x2+b;
+  return makeNumQ(5,"A neuron has weights ["+fmt(w1)+", "+fmt(w2)+"], inputs ["+x1+", "+x2+"] and bias "+fmt(b)+". What is the weighted sum + bias (before activation)?",
+  v,[w1*x1+w2*x2,w1+w2+x1+x2+b,v+2],function(x){return fmt(x);},
+  "z = w1·x1 + w2·x2 + b = "+fmt(w1)+"×"+x1+" + "+fmt(w2)+"×"+x2+" + "+fmt(b)+" = "+fmt(v)+". Then the activation function is applied to z.",
+  "neuron • weighted sum + bias");},
+function(){var x=ri(-20,20)/2,v=Math.max(0,x);
+  return makeNumQ(5,"What is ReLU("+fmt(x)+")?",
+  v,[x,Math.abs(x),x===0?1:0],function(n){return fmt(n);},
+  "ReLU(x) = max(0, x). For x = "+fmt(x)+", the output is "+fmt(v)+". This non-linearity lets deep networks learn complex patterns.",
+  "ReLU activation");},
+function(){var w=pick([-2,-1,0.5,1,2,3]),x=ri(-4,6),b=pick([-3,-1,0,1,2]),z=w*x+b,v=Math.max(0,z);
+  return makeNumQ(5,"A neuron computes z = "+fmt(w)+" × "+x+" + ("+fmt(b)+"), then applies ReLU. What is the final output?",
+  v,[z,Math.abs(z),w*x],function(n){return fmt(n);},
+  "z = "+fmt(z)+". ReLU("+fmt(z)+") = max(0, "+fmt(z)+") = "+fmt(v)+".",
+  "neuron + ReLU");},
+function(){var n=pick([1000,2400,5000,10000,12000,20000]),batch=pick([16,32,50,64,100,128]),v=Math.ceil(n/batch);
+  return makeNumQ(5,"Training data has "+n+" examples and batch size is "+batch+". How many batches (weight updates) are there in one epoch?",
+  v,[Math.floor(n/batch),n/batch*2,batch],function(x){return fmt(Math.round(x))+" batches";},
+  "Batches per epoch = ceil("+n+" / "+batch+") = "+v+". One epoch is one full pass over all "+n+" examples.",
+  "epoch vs batch");},
+function(){var steps=pick([20,25,40,50,80,100]),epochs=ri(3,20),v=steps*epochs;
+  return makeNumQ(5,"There are "+steps+" batches per epoch and you train for "+epochs+" epochs. How many weight updates happen in total?",
+  v,[steps+epochs,steps*epochs/2,epochs*10],function(x){return fmt(Math.round(x))+" updates";},
+  steps+" updates per epoch × "+epochs+" epochs = "+v+" total updates. Each batch gives one gradient step.",
+  "epochs • total updates");},
+function(){var y1=ri(2,20),p1=y1+pick([-3,-2,-1,1,2,3]),y2=ri(2,20),p2=y2+pick([-2,-1,1,2]);
+  var v=((y1-p1)*(y1-p1)+(y2-p2)*(y2-p2))/2;
+  return makeNumQ(5,"Regression targets are ["+y1+", "+y2+"] and predictions are ["+p1+", "+p2+"]. What is the MSE loss?",
+  v,[Math.abs(y1-p1)+Math.abs(y2-p2),v*2,Math.sqrt(v)],function(x){return fmt(x);},
+  "MSE = mean of squared errors = (("+y1+"−"+p1+")² + ("+y2+"−"+p2+")²) / 2 = "+fmt(v)+". MSE is the standard regression loss.",
+  "MSE loss • regression");},
+function(){var inp=pick([4,8,10,16,20,32]),out=pick([2,3,5,8,10,16]),v=inp*out+out;
+  return makeNumQ(5,"A dense layer takes "+inp+" inputs and has "+out+" neurons. How many trainable parameters (weights + biases) does it have?",
+  v,[inp*out,inp+out,inp*out+inp],function(x){return fmt(Math.round(x))+" parameters";},
+  "Weights = "+inp+" × "+out+" = "+(inp*out)+", plus one bias per neuron ("+out+"), total "+v+" parameters.",
+  "dense layer parameters");},
+function(){var neurons=pick([50,80,100,128,200,256]),keep=pick([0.5,0.6,0.7,0.8]),v=Math.round(neurons*keep);
+  return makeNumQ(5,"A layer has "+neurons+" neurons and dropout keeps each neuron with probability "+fmt(keep)+" during training. About how many neurons stay active per training step?",
+  v,[Math.round(neurons*(1-keep)),neurons,Math.round(neurons*keep/2)],function(x){return fmt(Math.round(x))+" neurons";},
+  neurons+" × "+fmt(keep)+" = "+v+" neurons stay active on average. Randomly switching neurons off prevents over-reliance on single neurons.",
+  "dropout • regularisation");},
+function(){var w=ri(1,9)/2,lr=pick([0.01,0.05,0.1,0.2]),g=pick([-2,-1,-0.5,0.5,1,2]),v=w-lr*g;
+  return makeNumQ(5,"A weight is "+fmt(w)+", learning rate is "+fmt(lr)+" and gradient is "+fmt(g)+". After one gradient-descent update, what is the new weight?",
+  v,[w+lr*g,w-g,w-lr],function(x){return fmt(x);},
+  "New weight = w − lr × gradient = "+fmt(w)+" − "+fmt(lr)+" × "+fmt(g)+" = "+fmt(v)+". We move opposite to the gradient to reduce loss.",
+  "gradient descent update");},
+function(){var p=pick([0.5,0.6,0.7,0.8,0.9,0.95]),v=-Math.log(p);
+  return makeNumQ(5,"For the correct class, the model predicts probability "+fmt(p)+". What is the cross-entropy loss −log(p) (approx, natural log)?",
+  v,[1-p,p,-Math.log(1-p)],function(x){return fmt(x);},
+  "Cross-entropy = −log("+fmt(p)+") = "+fmt(v)+". Higher confidence in the correct class means lower loss; confident wrong answers are punished heavily.",
+  "cross-entropy loss");},
+function(){var z=pick([-8,-5,-3,0,3,5,8]),ans=z===0?"About 0.5":(z>0?"Close to 1":"Close to 0");
+  return makeQ(5,"What is sigmoid("+z+") approximately?",
+  ans,["About 0.5","Close to 1","Close to 0",String(z)].filter(function(x){return x!==ans;}).slice(0,3),
+  "Sigmoid squashes any number into 0 to 1: sigmoid(0)=0.5, large positive → near 1, large negative → near 0. So sigmoid("+z+") is "+ans.toLowerCase()+".",
+  "sigmoid activation");},
+function(){var n=ri(105,995),batch=pick([16,32,50,64]),v=n%batch===0?batch:n%batch;
+  return makeNumQ(5,"Dataset size is "+n+" and batch size is "+batch+". How many examples are in the last batch of an epoch?",
+  v,[batch,n-batch,Math.floor(n/batch)],function(x){return fmt(Math.round(x))+" examples";},
+  n+" = "+Math.floor(n/batch)+" full batches of "+batch+" plus a remainder of "+v+". The last batch holds that remainder.",
+  "batch size • remainder");}
+]
+];
+
+/* ---- No-repeat attempt builder ---- */
+function qHash(q){
+  var s=q.cat+"|"+q.q.toLowerCase().replace(/\s+/g," ").trim(),h=5381,i;
+  for(i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}
+  return "q"+h.toString(36)+"-"+s.length;
+}
+function prepareQ(q){
+  var order=shuffle([0,1,2,3]);
+  return {cat:q.cat,q:q.q,why:q.why,kw:q.kw,
+    opts:order.map(function(i){return q.opts[i];}),a:order.indexOf(q.a)};
+}
+/* filter -1 = 30 questions (5 per category, in order); else 10 from one category.
+   seen is a Set of hashes; every shown question is added and never repeated. */
+function buildAttempt(filter,seen){
+  var slots=[],c,i;
+  if(filter===-1){for(c=0;c<6;c++)for(i=0;i<5;i++)slots.push(c);}
+  else{for(i=0;i<10;i++)slots.push(filter);}
+  var list=[];
+  slots.forEach(function(cat){
+    var placed=false,tries;
+    for(tries=0;tries<500&&!placed;tries++){
+      var core=QUESTIONS.filter(function(q){return q.cat===cat&&!seen.has(qHash(q));});
+      var cand=(core.length&&Math.random()<0.45)?pick(core):pick(GEN[cat])();
+      var h=qHash(cand);
+      if(seen.has(h))continue;
+      seen.add(h);list.push(prepareQ(cand));placed=true;
+    }
+    if(!placed)throw new Error("Could not generate a fresh question for category "+cat);
+  });
+  return list;
+}
+
+var LETTERS = ["A","B","C","D"];
+var SEEN_KEY="ai-engineer-mcq-seen-v1";
+function loadSeen(){
+  try{var raw=window.localStorage.getItem(SEEN_KEY);return new Set(raw?JSON.parse(raw):[]);}
+  catch(e){return new Set();}
+}
+function saveSeen(){
+  try{window.localStorage.setItem(SEEN_KEY,JSON.stringify(Array.from(state.seen)));}catch(e){}
+  $("seenText").textContent=state.seen.size+" question"+(state.seen.size===1?"":"s")+" seen so far — none will repeat";
+}
+var state = {filter:-1, list:[], idx:0, score:0, answered:false, wrong:[], perCat:{}, seen:loadSeen()};
+
+function $(id){return document.getElementById(id);}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function buildChips(){
+  var wrap=$("chips"); wrap.innerHTML="";
+  var defs=[{label:"All",n:30,f:-1}];
+  CATS.forEach(function(c,i){defs.push({label:c,n:10,f:i});});
+  defs.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    b.innerHTML=d.label+" <small>"+d.n+"</small>";
+    b.setAttribute("aria-pressed", state.filter===d.f ? "true":"false");
+    b.addEventListener("click",function(){start(d.f);});
+    wrap.appendChild(b);
+  });
+}
+
+function start(filter){
+  state.filter=filter;
+  state.list=buildAttempt(filter,state.seen); /* fresh only; adds hashes to seen */
+  saveSeen();
+  state.idx=0; state.score=0; state.wrong=[]; state.perCat={};
+  $("resultCard").hidden=true; $("quizCard").hidden=false;
+  buildChips(); render();
+}
+function armReset(btn){
+  if(btn.dataset.armed==="1"){
+    btn.dataset.armed="";btn.classList.remove("armed");btn.textContent="Reset seen history";
+    state.seen=new Set();
+    try{window.localStorage.removeItem(SEEN_KEY);}catch(e){}
+    start(state.filter);
+  }else{
+    btn.dataset.armed="1";btn.classList.add("armed");
+    btn.textContent="Tap again to reset — old questions may repeat";
+    setTimeout(function(){btn.dataset.armed="";btn.classList.remove("armed");btn.textContent="Reset seen history";},4000);
+  }
+}
+
+function render(){
+  var total=state.list.length, q=state.list[state.idx];
+  state.answered=false;
+  $("progressText").innerHTML="<b>Question "+(state.idx+1)+"</b> of "+total;
+  $("scoreText").innerHTML="Score <b>"+state.score+"</b> / "+state.idx+" answered";
+  $("fill").style.width=(state.idx/total*100)+"%";
+  $("tag").textContent=CATS[q.cat];
+  $("question").textContent=q.q;
+  $("feedback").className="feedback";
+  $("nextBtn").hidden=true;
+  $("nextBtn").textContent=(state.idx===total-1)?"See my result →":"Next question →";
+  var box=$("opts"); box.innerHTML="";
+  q.opts.forEach(function(text,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="opt";
+    var l=document.createElement("span"); l.className="letter"; l.textContent=LETTERS[i];
+    var s=document.createElement("span"); s.textContent=text;
+    b.appendChild(l); b.appendChild(s);
+    b.addEventListener("click",function(){answer(i);});
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function answer(picked){
+  if(state.answered) return;
+  state.answered=true;
+  var q=state.list[state.idx], total=state.list.length;
+  var correct = picked===q.a;
+  if(correct) state.score++;
+  else state.wrong.push({q:q,picked:picked});
+  if(!state.perCat[q.cat]) state.perCat[q.cat]={right:0,total:0};
+  state.perCat[q.cat].total++; if(correct) state.perCat[q.cat].right++;
+
+  var btns=$("opts").children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(i===q.a) btns[i].classList.add("correct");
+    else if(i===picked) btns[i].classList.add("wrong");
+    else btns[i].classList.add("dim");
+  }
+  var fb=$("feedback");
+  fb.className="feedback show "+(correct?"good":"bad");
+  $("verdict").textContent=correct?"✓ Correct! Well done.":"✗ Not correct. Correct answer is "+LETTERS[q.a]+".";
+  $("why").innerHTML=q.why;
+  $("kw").innerHTML="<b>Say this keyword in interview:</b> "+q.kw;
+  $("scoreText").innerHTML="Score <b>"+state.score+"</b> / "+(state.idx+1)+" answered";
+  $("fill").style.width=((state.idx+1)/total*100)+"%";
+  $("nextBtn").hidden=false;
+  $("nextBtn").focus({preventScroll:true});
+}
+
+function showResult(){
+  var total=state.list.length;
+  var pct=Math.round(state.score/total*100);
+  $("quizCard").hidden=true; $("resultCard").hidden=false;
+  $("progressText").innerHTML="<b>Finished</b> — "+total+" questions";
+  $("scoreText").innerHTML="Score <b>"+state.score+"</b> / "+total;
+  $("fill").style.width="100%";
+  $("finalPct").textContent=pct+"%";
+  var msg;
+  if(pct>=85) msg="Excellent — "+state.score+" out of "+total+" correct. You are interview-ready on this set. Revise the few wrong ones below and keep the keywords in mind.";
+  else if(pct>=65) msg="Good — "+state.score+" out of "+total+" correct. Revise the wrong questions below, then start a new attempt with fresh questions. Aim for 85%+.";
+  else if(pct>=40) msg="Keep going — "+state.score+" out of "+total+" correct. Read every explanation in the revision list, then try a new attempt.";
+  else msg="Start again slowly — "+state.score+" out of "+total+" correct. Do one category (10 questions) at a time, read each explanation, and say the keyword out loud.";
+  $("finalMsg").textContent=msg;
+
+  var cs=$("catScores"); cs.innerHTML="";
+  Object.keys(state.perCat).sort().forEach(function(k){
+    var r=state.perCat[k];
+    var row=document.createElement("div"); row.className="cat-row";
+    var a=document.createElement("span"); a.textContent=CATS[k];
+    var b=document.createElement("b"); b.textContent=r.right+" / "+r.total;
+    row.appendChild(a); row.appendChild(b); cs.appendChild(row);
+  });
+
+  var rev=$("revision"); rev.innerHTML="";
+  var h=document.createElement("h2");
+  h.textContent=state.wrong.length?("Revise these "+state.wrong.length+" wrong question"+(state.wrong.length>1?"s":"")):"Revision";
+  rev.appendChild(h);
+  if(!state.wrong.length){
+    var p=document.createElement("div"); p.className="perfect";
+    p.textContent="🎉 No wrong answers. Perfect score — start a new attempt for 30 fresh questions.";
+    rev.appendChild(p);
+  } else {
+    state.wrong.forEach(function(w,i){
+      var d=document.createElement("div"); d.className="wrong-item";
+      var q1=document.createElement("p"); q1.className="wq";
+      q1.textContent=(i+1)+". ["+CATS[w.q.cat]+"] "+w.q.q;
+      var p1=document.createElement("p");
+      p1.innerHTML="<b>Your answer:</b> "+LETTERS[w.picked]+". ";
+      p1.appendChild(document.createTextNode(w.q.opts[w.picked]));
+      var p2=document.createElement("p"); p2.className="ans";
+      p2.innerHTML="<b>Correct answer:</b> "+LETTERS[w.q.a]+". ";
+      p2.appendChild(document.createTextNode(w.q.opts[w.q.a]));
+      var p3=document.createElement("p"); p3.innerHTML=w.q.why;
+      var p4=document.createElement("p");
+      p4.innerHTML="<b>Keyword:</b> "+w.q.kw;
+      d.appendChild(q1); d.appendChild(p1); d.appendChild(p2); d.appendChild(p3); d.appendChild(p4);
+      rev.appendChild(d);
+    });
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("nextBtn").addEventListener("click",function(){
+  if(state.idx<state.list.length-1){state.idx++;render();}
+  else showResult();
+});
+$("newAttemptBtn").addEventListener("click",function(){start(state.filter);});
+$("resultNewBtn").addEventListener("click",function(){start(state.filter);});
+$("resetSeenBtn").addEventListener("click",function(){armReset(this);});
+$("resultResetBtn").addEventListener("click",function(){armReset(this);});
+
+start(-1);
+</script>
+</body>
+</html>
